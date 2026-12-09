@@ -396,6 +396,11 @@ a { color: inherit; }
 
 /* ---------- responsive ---------- */
 
+@media (max-width: 520px) {
+  .nav__back-text { display: none; }
+  .nav__back { padding: 7px 11px; }
+}
+
 @media (max-width: 640px) {
   .nav__links { display: none; }
   .shot__stats { gap: 32px; }
