@@ -372,7 +372,7 @@ a { color: inherit; }
 
 .foot__name { font-weight: 600; }
 
-.foot__links { list-style: none; display: flex; gap: 24px; }
+.foot__links { list-style: none; display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 8px; }
 
 .foot__links a { color: var(--text-2); text-decoration: none; font-size: 14px; transition: color 140ms ease; }
 
