@@ -91,6 +91,10 @@ a { color: inherit; }
 
 .nav__links a:hover { color: var(--text); }
 
+.nav__actions { display: flex; align-items: center; gap: 8px; }
+
+.heart { color: #ef4444; flex: none; }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -397,8 +401,8 @@ a { color: inherit; }
 /* ---------- responsive ---------- */
 
 @media (max-width: 520px) {
-  .nav__back-text { display: none; }
-  .nav__back { padding: 7px 11px; }
+  .nav__back-text, .nav__cta-text { display: none; }
+  .nav__back, .nav__support { padding: 7px 11px; }
 }
 
 @media (max-width: 640px) {
