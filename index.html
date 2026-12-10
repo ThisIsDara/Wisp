@@ -3,12 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  try {
+    var saved = new URLSearchParams(location.search).get("lang") || localStorage.getItem("site-lang");
+    if (saved === "fa") {
+      document.documentElement.lang = "fa";
+      document.documentElement.dir = "rtl";
+    }
+  } catch (e) {}
+})();
+</script>
 <title>wisp | instant app launcher for Windows</title>
 <meta name="description" content="wisp is an instant app launcher for Windows 10/11. Press Alt+Space, type a few letters, press Enter.">
+<link rel="alternate" hreflang="en" href="https://thisisdara.github.io/Wisp/?lang=en">
+<link rel="alternate" hreflang="fa" href="https://thisisdara.github.io/Wisp/?lang=fa">
+<link rel="alternate" hreflang="x-default" href="https://thisisdara.github.io/Wisp/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='%23111111' stroke='%23FF7A00' stroke-width='2'/%3E%3Cpath d='M8 8h3v16H8zM13 11h3v13h-3zM18 8h3v16h-3z' fill='%23FF7A00'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -19,20 +33,23 @@
       <img class="nav__mark" src="assets/icons/wisp-01.png" alt="">
       <span class="nav__name">wisp</span>
     </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#features">Features</a>
-      <a href="#shortcuts">Shortcuts</a>
+    <nav class="nav__links" aria-label="Primary" data-i18n-attr="aria-label:navPrimary">
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#shortcuts" data-i18n="navShortcuts">Shortcuts</a>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--ghost btn--sm nav__back" href="https://thisisdara.github.io/" aria-label="All projects">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H1M7 1 1 7l6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="nav__back-text">Projects</span>
+      <button class="lang" type="button" data-lang-toggle aria-label="Switch to Farsi" title="Show this site in Farsi">
+        <span class="lang__label" lang="fa">فا</span>
+      </button>
+      <a class="btn btn--ghost btn--sm nav__back" href="https://thisisdara.github.io/" aria-label="All projects" data-i18n-attr="aria-label:navBackAria">
+        <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H1M7 1 1 7l6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav__back-text" data-i18n="navBack">Projects</span>
       </a>
-      <a class="btn btn--ghost btn--sm nav__support" href="https://donofa.com/thisisdara" target="_blank" rel="noopener" title="Support me">
+      <a class="btn btn--ghost btn--sm nav__support" href="https://donofa.com/thisisdara" target="_blank" rel="noopener" title="Support me" data-i18n-attr="title:navSupportTitle">
         <svg class="heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.6 4.6 13.2a5 5 0 0 1 7-7l.4.4.4-.4a5 5 0 0 1 7 7Z"/></svg>
-        <span class="nav__cta-text">Support</span>
+        <span class="nav__cta-text" data-i18n="navSupport">Support</span>
       </a>
-      <a class="btn btn--primary btn--sm" href="https://github.com/ThisIsDara/Wisp/releases/latest">Download</a>
+      <a class="btn btn--primary btn--sm" href="https://github.com/ThisIsDara/Wisp/releases/latest" data-i18n="navDownload">Download</a>
     </div>
   </div>
 </header>
@@ -45,90 +62,90 @@
         <img class="hero__icon" src="assets/icons/wisp-01.png" alt="wisp icon">
         <span class="hero__brand-name">Wisp</span>
       </div>
-      <div class="badge reveal">Free · open source · Windows 10/11</div>
-      <h1 class="hero__title reveal">The instant app launcher<br>for <span class="accent">Windows</span></h1>
-      <p class="hero__lede reveal">
-        Press <span class="key">Alt</span>+<span class="key">Space</span> anywhere (fullscreen games included),
+      <div class="badge reveal" data-i18n="heroBadge">Free · open source · Windows 10/11</div>
+      <h1 class="hero__title reveal" data-i18n="heroTitle">The instant app launcher<br>for <span class="accent">Windows</span></h1>
+      <p class="hero__lede reveal" data-i18n="heroLede">
+        Press <span class="keys" dir="ltr"><span class="key">Alt</span>+<span class="key">Space</span></span> anywhere (fullscreen games included),
         type a few letters, hit Enter. wisp is gone before you finish thinking about it.
       </p>
       <div class="hero__cta reveal">
         <a class="btn btn--primary" href="https://github.com/ThisIsDara/Wisp/releases/latest">
-          Download wisp-setup.exe
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M1 7l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="heroDownload">Download wisp-setup.exe</span>
+          <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M1 7l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a class="btn btn--ghost" href="https://github.com/ThisIsDara/Wisp">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          View on GitHub
+          <span data-i18n="heroGithub">View on GitHub</span>
         </a>
       </div>
-      <p class="hero__note reveal">per-user install · no admin · no telemetry</p>
+      <p class="hero__note reveal" data-i18n="heroNote">per-user install · no admin · no telemetry</p>
     </div>
   </section>
 
   <section class="shot reveal">
     <div class="shot__frame">
-      <img src="assets/gifs/instant-launch.gif" alt="wisp opening instantly and launching an app">
+      <img src="assets/gifs/instant-launch.gif" alt="wisp opening instantly and launching an app" data-i18n-attr="alt:shotAlt">
     </div>
     <div class="shot__stats">
-      <div class="stat"><strong>1</strong><span>hotkey to open</span></div>
-      <div class="stat"><strong>60fps</strong><span>animations</span></div>
-      <div class="stat"><strong>0</strong><span>setup time</span></div>
+      <div class="stat"><strong>1</strong><span data-i18n="statHotkey">hotkey to open</span></div>
+      <div class="stat"><strong>60fps</strong><span data-i18n="statMotion">animations</span></div>
+      <div class="stat"><strong>0</strong><span data-i18n="statSetup">setup time</span></div>
     </div>
   </section>
 
   <section class="openband" id="open-source">
     <div class="openband__inner reveal">
       <div class="openband__copy">
-        <h2 class="openband__title">Open source, GPLv3</h2>
-        <p class="openband__sub">Qt 6.11.1, C++, CMake, NSIS. The whole thing on GitHub.</p>
+        <h2 class="openband__title" data-i18n="openTitle">Open source, GPLv3</h2>
+        <p class="openband__sub" data-i18n="openSub">Qt 6.11.1, C++, CMake, NSIS. The whole thing on GitHub.</p>
       </div>
       <div class="openband__actions">
-        <a class="btn btn--ghost" href="https://github.com/ThisIsDara/Wisp">View source on GitHub</a>
-        <a class="btn btn--ghost" href="https://github.com/ThisIsDara/Wisp/issues">Report a bug</a>
+        <a class="btn btn--ghost" href="https://github.com/ThisIsDara/Wisp" data-i18n="openSource">View source on GitHub</a>
+        <a class="btn btn--ghost" href="https://github.com/ThisIsDara/Wisp/issues" data-i18n="openBug">Report a bug</a>
       </div>
     </div>
   </section>
 
   <section class="features" id="features">
     <div class="section-head reveal">
-      <h2 class="section-title">Everything you need,<br>nothing you don't</h2>
-      <p class="section-sub">Built around one motion: press, type, launch.</p>
+      <h2 class="section-title" data-i18n="featuresTitle">Everything you need,<br>nothing you don't</h2>
+      <p class="section-sub" data-i18n="featuresSub">Built around one motion: press, type, launch.</p>
     </div>
 
     <div class="feature-grid">
       <article class="feature-card reveal">
         <div class="feature-card__media">
-          <img src="assets/gifs/favorites.gif" alt="starring a result as a favorite in wisp" loading="lazy">
+          <img src="assets/gifs/favorites.gif" alt="starring a result as a favorite in wisp" loading="lazy" data-i18n-attr="alt:card1Alt">
         </div>
-        <h3 class="feature-card__title">Favorites</h3>
-        <p class="feature-card__text">Star any result to pin it. wisp opens on your Favorites tab, the stuff you actually use, one keypress away.</p>
+        <h3 class="feature-card__title" data-i18n="card1Title">Favorites</h3>
+        <p class="feature-card__text" data-i18n="card1Text">Star any result to pin it. wisp opens on your Favorites tab, the stuff you actually use, one keypress away.</p>
       </article>
 
       <article class="feature-card reveal">
         <div class="feature-card__media">
-          <img src="assets/gifs/settings.gif" alt="wisp settings window" loading="lazy">
+          <img src="assets/gifs/settings.gif" alt="wisp settings window" loading="lazy" data-i18n-attr="alt:card2Alt">
         </div>
-        <h3 class="feature-card__title">Settings</h3>
-        <p class="feature-card__text">Rebind the hotkey, pick an accent color, choose scan folders, and toggle per-user autostart.</p>
+        <h3 class="feature-card__title" data-i18n="card2Title">Settings</h3>
+        <p class="feature-card__text" data-i18n="card2Text">Rebind the hotkey, pick an accent color, choose scan folders, and toggle per-user autostart.</p>
       </article>
 
       <article class="feature-card reveal">
         <div class="feature-card__media">
-          <img src="assets/gifs/feel.gif" alt="wisp look and feel" loading="lazy">
+          <img src="assets/gifs/feel.gif" alt="wisp look and feel" loading="lazy" data-i18n-attr="alt:card3Alt">
         </div>
-        <h3 class="feature-card__title">Look and feel</h3>
-        <p class="feature-card__text">Acrylic backdrop, neon outline, 60fps motion. It dismisses as smoothly as it opens.</p>
+        <h3 class="feature-card__title" data-i18n="card3Title">Look and feel</h3>
+        <p class="feature-card__text" data-i18n="card3Text">Acrylic backdrop, neon outline, 60fps motion. It dismisses as smoothly as it opens.</p>
       </article>
 
       <article class="feature-card reveal">
         <div class="feature-card__media feature-card__media--plain feature-card__help">
           <svg class="help__logo" width="56" height="56" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          <h3 class="feature-card__title">Help shape wisp</h3>
-          <p class="feature-card__text">Your feedback is appreciated. Found a bug, have an idea, or just want to say something? Open an issue on GitHub.</p>
+          <h3 class="feature-card__title" data-i18n="card4Title">Help shape wisp</h3>
+          <p class="feature-card__text" data-i18n="card4Text">Your feedback is appreciated. Found a bug, have an idea, or just want to say something? Open an issue on GitHub.</p>
           <div class="feature-card__actions">
-            <a class="btn btn--ghost feature-card__btn" href="https://github.com/ThisIsDara/Wisp/issues/new?labels=bug" target="_blank" rel="noopener">Report a bug</a>
-            <a class="btn btn--ghost feature-card__btn" href="https://github.com/ThisIsDara/Wisp/issues/new?labels=feedback" target="_blank" rel="noopener">Give feedback</a>
-            <a class="btn btn--ghost feature-card__btn" href="https://github.com/ThisIsDara/Wisp/issues/new?labels=feature%20request" target="_blank" rel="noopener">Ask for a feature</a>
+            <a class="btn btn--ghost feature-card__btn" href="https://github.com/ThisIsDara/Wisp/issues/new?labels=bug" target="_blank" rel="noopener" data-i18n="card4Bug">Report a bug</a>
+            <a class="btn btn--ghost feature-card__btn" href="https://github.com/ThisIsDara/Wisp/issues/new?labels=feedback" target="_blank" rel="noopener" data-i18n="card4Feedback">Give feedback</a>
+            <a class="btn btn--ghost feature-card__btn" href="https://github.com/ThisIsDara/Wisp/issues/new?labels=feature%20request" target="_blank" rel="noopener" data-i18n="card4Feature">Ask for a feature</a>
           </div>
         </div>
       </article>
@@ -137,34 +154,34 @@
 
   <section class="shortcuts" id="shortcuts">
     <div class="section-head section-head--center reveal">
-      <h2 class="section-title">Keys, not clicks</h2>
-      <p class="section-sub">The few shortcuts you'll actually use.</p>
+      <h2 class="section-title" data-i18n="shortTitle">Keys, not clicks</h2>
+      <p class="section-sub" data-i18n="shortSub">The few shortcuts you'll actually use.</p>
     </div>
 
     <div class="keymap reveal">
-      <div class="keymap__row"><span class="keymap__keys"><span class="key">Alt</span>+<span class="key">Space</span></span><span class="keymap__what">Open / close the launcher</span></div>
-      <div class="keymap__row"><span class="keymap__keys"><span class="key">Enter</span></span><span class="keymap__what">Launch the selected result</span></div>
-      <div class="keymap__row"><span class="keymap__keys"><span class="key">↑</span><span class="key">↓</span></span><span class="keymap__what">Navigate results</span></div>
-      <div class="keymap__row"><span class="keymap__keys"><span class="key">Home</span><span class="key">End</span></span><span class="keymap__what">Jump to first / last result</span></div>
-      <div class="keymap__row"><span class="keymap__keys"><span class="key">Ctrl</span>+<span class="key">Enter</span></span><span class="keymap__what">Reveal file in Explorer</span></div>
-      <div class="keymap__row"><span class="keymap__keys"><span class="key">Ctrl</span>+<span class="key">Shift</span>+<span class="key">Enter</span></span><span class="keymap__what">Launch elevated (admin)</span></div>
+      <div class="keymap__row"><span class="keymap__keys"><span class="key">Alt</span>+<span class="key">Space</span></span><span class="keymap__what" data-i18n="keyOpen">Open / close the launcher</span></div>
+      <div class="keymap__row"><span class="keymap__keys"><span class="key">Enter</span></span><span class="keymap__what" data-i18n="keyLaunch">Launch the selected result</span></div>
+      <div class="keymap__row"><span class="keymap__keys"><span class="key">↑</span><span class="key">↓</span></span><span class="keymap__what" data-i18n="keyNavigate">Navigate results</span></div>
+      <div class="keymap__row"><span class="keymap__keys"><span class="key">Home</span><span class="key">End</span></span><span class="keymap__what" data-i18n="keyJump">Jump to first / last result</span></div>
+      <div class="keymap__row"><span class="keymap__keys"><span class="key">Ctrl</span>+<span class="key">Enter</span></span><span class="keymap__what" data-i18n="keyReveal">Reveal file in Explorer</span></div>
+      <div class="keymap__row"><span class="keymap__keys"><span class="key">Ctrl</span>+<span class="key">Shift</span>+<span class="key">Enter</span></span><span class="keymap__what" data-i18n="keyElevate">Launch elevated (admin)</span></div>
     </div>
   </section>
 
   <section class="openband support" id="support">
     <div class="openband__inner reveal">
       <div class="openband__copy">
-        <h2 class="openband__title">Wisp is free, and open source</h2>
-        <p class="openband__sub">If it saves you time, you can chip in toward the next release.</p>
+        <h2 class="openband__title" data-i18n="supportTitle">Wisp is free, and open source</h2>
+        <p class="openband__sub" data-i18n="supportSub">If it saves you time, you can chip in toward the next release.</p>
       </div>
       <div class="openband__actions">
         <a class="btn btn--primary" href="https://donofa.com/thisisdara" target="_blank" rel="noopener">
           <svg class="heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.6 4.6 13.2a5 5 0 0 1 7-7l.4.4.4-.4a5 5 0 0 1 7 7Z"/></svg>
-          Support me
+          <span data-i18n="supportMe">Support me</span>
         </a>
         <a class="btn btn--ghost" href="https://github.com/sponsors/ThisIsDara" target="_blank" rel="noopener">
           <svg class="heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.6 4.6 13.2a5 5 0 0 1 7-7l.4.4.4-.4a5 5 0 0 1 7 7Z"/></svg>
-          Sponsor on GitHub
+          <span data-i18n="sponsor">Sponsor on GitHub</span>
         </a>
       </div>
     </div>
@@ -179,14 +196,14 @@
       <span class="foot__name">wisp</span>
     </a>
     <ul class="foot__links">
-      <li><a href="https://thisisdara.github.io/">All projects</a></li>
+      <li><a href="https://thisisdara.github.io/" data-i18n="footAll">All projects</a></li>
       <li><a href="https://kick.com/thisisdara">Kick</a></li>
-      <li><a href="https://github.com/ThisIsDara/Wisp/releases">Releases</a></li>
-      <li><a href="https://github.com/ThisIsDara/Wisp">Source</a></li>
-      <li><a href="https://github.com/ThisIsDara/Wisp/issues">Issues</a></li>
-      <li><a href="mailto:darakiani2@gmail.com">Contact</a></li>
+      <li><a href="https://github.com/ThisIsDara/Wisp/releases" data-i18n="footReleases">Releases</a></li>
+      <li><a href="https://github.com/ThisIsDara/Wisp" data-i18n="footSource">Source</a></li>
+      <li><a href="https://github.com/ThisIsDara/Wisp/issues" data-i18n="footIssues">Issues</a></li>
+      <li><a href="mailto:darakiani2@gmail.com" data-i18n="footContact">Contact</a></li>
     </ul>
-    <p class="foot__legal">GPLv3 · Qt under LGPLv3. See THIRD-PARTY-NOTICES.txt in the repo</p>
+    <p class="foot__legal" data-i18n="footLegal">GPLv3 · Qt under LGPLv3. See THIRD-PARTY-NOTICES.txt in the repo</p>
   </div>
 </footer>
 

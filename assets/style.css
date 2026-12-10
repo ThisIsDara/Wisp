@@ -13,6 +13,7 @@
   --accent: #ff7a00;
   --accent-strong: #ff8f2a;
   --sans: "Geist", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --sans-fa: "Vazirmatn", "Geist", "Segoe UI", Tahoma, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
   --radius: 12px;
   --radius-sm: 8px;
@@ -348,7 +349,9 @@ a { color: inherit; }
 
 .keymap__row:last-child { border-bottom: none; }
 
-.keymap__keys { display: flex; align-items: center; gap: 4px; }
+.keymap__keys { display: flex; align-items: center; gap: 4px; direction: ltr; }
+
+.keys { direction: ltr; unicode-bidi: isolate; }
 
 .keymap__what { color: var(--text-2); font-size: 14px; }
 
@@ -380,6 +383,47 @@ a { color: inherit; }
 
 .foot__legal { color: var(--text-3); font-size: 13px; width: 100%; }
 
+/* ---------- language switch ---------- */
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--sans-fa);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.lang:hover { border-color: var(--text-2); color: var(--text); }
+
+.lang:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+
+.lang__label { pointer-events: none; }
+
+/* Farsi: Vazirmatn for the whole page and no tight Latin tracking. */
+html[lang="fa"] body { font-family: var(--sans-fa); }
+
+html[lang="fa"] .nav__name,
+html[lang="fa"] .hero__brand-name,
+html[lang="fa"] .hero__title,
+html[lang="fa"] .section-title,
+html[lang="fa"] .openband__title,
+html[lang="fa"] .feature-card__title { letter-spacing: 0; }
+
+/* Mirror directional arrows and keep code-like runs readable in RTL. */
+[dir="rtl"] .arrow { transform: scaleX(-1); }
+
+[dir="rtl"] .key { direction: ltr; unicode-bidi: isolate; }
+
 /* ---------- reveal ---------- */
 
 .reveal { opacity: 0; transform: translateY(12px); transition: opacity 500ms ease, transform 500ms ease; }
@@ -401,8 +445,16 @@ a { color: inherit; }
 /* ---------- responsive ---------- */
 
 @media (max-width: 520px) {
+  .nav__inner { padding: 0 16px; gap: 10px; }
+  .nav__actions { gap: 6px; }
+  .lang { min-width: 36px; padding: 6px 7px; }
+  .btn--sm { padding: 6px 10px; }
   .nav__back-text, .nav__cta-text { display: none; }
-  .nav__back, .nav__support { padding: 7px 11px; }
+  .nav__back, .nav__support { padding: 6px 10px; }
+}
+
+@media (max-width: 380px) {
+  .nav__back { display: none; }
 }
 
 @media (max-width: 640px) {
